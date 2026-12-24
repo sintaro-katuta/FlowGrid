@@ -54,7 +54,7 @@ func (h *ProjectHandler) GetAllProjectsProgress(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch project progress"})
 		return
 	}
-	defer rows.Close()
+	defer closeRows(rows)
 
 	var projects []ProjectProgressResponse
 
@@ -98,6 +98,10 @@ func (h *ProjectHandler) GetAllProjectsProgress(c *gin.Context) {
 		}
 
 		projects = append(projects, project)
+	}
+	if err := rows.Err(); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch project progress"})
+		return
 	}
 
 	c.JSON(http.StatusOK, gin.H{"projects": projects})

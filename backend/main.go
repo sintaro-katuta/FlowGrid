@@ -4,18 +4,29 @@ package main
 import (
 	"log"
 	"os"
+
 	"github.com/sintaro/FlowGrid/backend/api"
-	"github.com/sintaro/FlowGrid/backend/api/handler" // handlerパッケージもインポート
-	"github.com/sintaro/FlowGrid/backend/models" // modelsパッケージをインポート
+	"github.com/sintaro/FlowGrid/backend/api/handler"
+	"github.com/sintaro/FlowGrid/backend/models"
 )
 
 func main() {
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run() error {
 	// 1. データベース接続の確立
 	db, err := models.DBConnect()
 	if err != nil {
-		log.Fatal("Database connection failed:", err)
+		return err
 	}
-	defer db.Close()
+	defer func() {
+		if err := db.Close(); err != nil {
+			log.Print("Failed to close the database connection")
+		}
+	}()
 
 	// 2. 依存関係のインスタンス化
 	// データベース接続を渡してハンドラーを生成
@@ -29,7 +40,7 @@ func main() {
 
 	// 4. サーバーの起動
 	port := getPort()
-	router.Run(":" + port)
+	return router.Run(":" + port)
 }
 
 // getPort は環境変数 PORT からポート番号を取得し、デフォルトは "8080"
