@@ -1,7 +1,5 @@
 <script>
-  export let project;
-  export let progress;
-  export let method;
+  let { project, progress, method } = $props();
 </script>
 
 <div class="card w-full border border-gray-300 shadow">

@@ -7,6 +7,7 @@ import prettier from 'eslint-config-prettier';
 
 export default [
   js.configs.recommended,
+  ...svelte.configs.recommended,
   {
     files: ['**/*.{js,ts,mjs,cjs}'],
     languageOptions: {
@@ -16,6 +17,7 @@ export default [
         sourceType: 'module'
       },
       globals: {
+        Request: 'readonly',
         browser: true,
         es2017: true,
         node: true
@@ -37,12 +39,6 @@ export default [
         ecmaVersion: 2020,
         sourceType: 'module'
       }
-    },
-    plugins: {
-      svelte
-    },
-    rules: {
-      ...svelte.configs.recommended.rules
     }
   },
   {

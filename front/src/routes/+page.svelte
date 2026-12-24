@@ -1,6 +1,6 @@
 <script>
   import '../app.css';
-  import Header from '@/components/Header.svelte';
+  import Header from '#src/components/Header.svelte';
 </script>
 
 <Header></Header>

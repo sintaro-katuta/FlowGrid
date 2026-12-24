@@ -1,7 +1,5 @@
 <script>
-  export let title;
-  export let count;
-  export let diff;
+  let { title, count, diff } = $props();
 </script>
 
 <div class="card w-full border border-gray-300 shadow">

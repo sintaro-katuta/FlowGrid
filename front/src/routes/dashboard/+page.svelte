@@ -1,9 +1,9 @@
 <script>
-  import '@/app.css';
-  import Header from '@/components/Header.svelte';
-  import Sidebar from '@/components/Sidebar.svelte';
-  import DashboardCard from '@/components/DashboardCard.svelte';
-  import ProjectCard from '@/components/ProjectCard.svelte';
+  import '#src/app.css';
+  import Header from '#src/components/Header.svelte';
+  import Sidebar from '#src/components/Sidebar.svelte';
+  import DashboardCard from '#src/components/DashboardCard.svelte';
+  import ProjectCard from '#src/components/ProjectCard.svelte';
 
   const team = {
     name: 'チーム運営'

@@ -7,13 +7,13 @@ FlowGridは、シンプルで直感的なタスク管理アプリケーション
 ## 技術スタック
 
 ### フロントエンド
-![Svelte](https://img.shields.io/badge/Svelte-5.13.0-blue)
-![Vite](https://img.shields.io/badge/Vite-5.13.0-blue)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-5.13.0-blue)
+![Svelte](https://img.shields.io/badge/Svelte-5.63.0-blue)
+![Vite](https://img.shields.io/badge/Vite-8.4.5-blue)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3.5-blue)
 
 ### バックエンド
-![Go](https://img.shields.io/badge/Go-1.24-blue)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)
+![Go](https://img.shields.io/badge/Go-1.27-blue)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-blue)
 
 ### インフラストラクチャ
 ![Docker Compose](https://img.shields.io/badge/Docker%20Compose-1.24-blue)
@@ -22,11 +22,10 @@ FlowGridは、シンプルで直感的なタスク管理アプリケーション
 
 ### 前提条件
 
-- Node.js 20+
-- Go 1.24+
+- Node.js 24 と pnpm 10.34.10
+- Go 1.27
 - Docker & Docker Compose
 - Git
-- pnpm
 
 ### ローカル開発環境のセットアップ
 
@@ -36,27 +35,48 @@ git clone https://github.com/sintaro-katuta/FlowGrid.git
 cd FlowGrid
 ```
 
-2. **バックエンドのセットアップ**
+2. **ローカル環境の秘密情報を準備**
+
+初回のみ、リポジトリ直下で次を実行します。既存の `.env` は上書きしません。
+
+```bash
+if [ ! -e .env ]; then
+  (umask 077
+   printf 'JWT_SECRET=%s\nMYSQL_PASSWORD=%s\nMYSQL_ROOT_PASSWORD=%s\n' \
+     "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env)
+fi
+```
+
+既存環境では `.env.example` の3項目を確認してください。JWT の鍵は32バイト以上必要です。パスワードのハッシュと5分間のセッションはプロセス内に保持され、再起動すると失効します。
+
+**MySQL 8.0 からの移行**　Compose は [MySQL 8.4.13.1](https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13-1.html) を専用ボリューム `mysql_data_84` で起動します。初回は開発用の初期データが入ります。以前の `mysql_data` は自動変換されず、そこにあるデータは新環境に表示されません。
+
+旧データが必要な場合は、起動前に旧環境のバックアップを作成し、[公式の移行手順](https://dev.mysql.com/doc/refman/8.4/en/upgrade-paths.html) に沿って隔離環境で復元と件数・権限の確認を済ませてください。テストデータと旧データを混在させないでください。旧ボリュームを新しいサーバーに直接マウントしたり、`docker compose down -v` で削除したりしないでください。初期化済みの 8.4 環境では `.env` だけを更新してもデータベースのパスワードは変わりません。
+
+3. **バックエンドのセットアップ**（ローカル実行時はGo 1.27系）
 ```bash
 cd backend
 go mod download
 ```
 
-3. **フロントエンドのセットアップ**
+4. **フロントエンドのセットアップ**（ローカル実行時はNode.js 24系）
 ```bash
 cd ../front
-pnpm install
+corepack pnpm install --frozen-lockfile
+cd ..
 ```
 
-4. **Docker Composeでの起動**
+5. **Docker Composeでの起動**
 ```bash
 # プロジェクトルートで実行
-docker-compose up -d
+docker compose up -d --build
 ```
 
-5. **アプリケーションへのアクセス**
+6. **アプリケーションへのアクセス**
 - フロントエンド: http://localhost:3000
 - バックエンドAPI: http://localhost:8080
+
+フロントの `/auth` は入力形式だけを確認するデモです。ログインや登録の結果は Go API で確認してください。保護された API には `/login` が発行した Bearer トークンが必要です。`/logout` 後はそのトークンを再利用できません。
 
 ## プロジェクト構造
 
@@ -85,5 +105,5 @@ go run main.go
 ### フロントエンド開発
 ```bash
 cd front
-pnpm run dev
+pcorepack pnpm dev
 ```

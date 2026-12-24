@@ -3,13 +3,13 @@
 # ファイル名: backend/Dockerfile.dev
 # ===========================================
 
-FROM golang:1.24-alpine
+FROM golang:1.27-alpine
 
 # 開発に必要なツールをインストール
 RUN apk add --no-cache git ca-certificates tzdata curl
 
 # Air（ホットリロードツール）をインストール
-RUN go install github.com/cosmtrek/air@v1.50.0
+RUN go install github.com/air-verse/air@v1.68.0
 
 # 作業ディレクトリを設定
 WORKDIR /app

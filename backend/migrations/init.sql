@@ -1,3 +1,4 @@
+-- MySQL SERIAL is BIGINT UNSIGNED. The PostgreSQL migration ignores the MySQL modifier.
 -- 1. rolesテーブル
 CREATE TABLE IF NOT EXISTS roles (
     id SERIAL PRIMARY KEY,
@@ -21,7 +22,7 @@ CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
-    role_id INTEGER NOT NULL,
+    role_id BIGINT /*! UNSIGNED */ NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_role FOREIGN KEY (role_id) REFERENCES roles(id)
@@ -41,7 +42,7 @@ CREATE TABLE IF NOT EXISTS projects (
 CREATE TABLE IF NOT EXISTS sprint (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    project_id INTEGER NOT NULL,
+    project_id BIGINT /*! UNSIGNED */ NOT NULL,
     start_date TIMESTAMP NOT NULL,
     end_date TIMESTAMP NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -64,10 +65,10 @@ CREATE TABLE IF NOT EXISTS tasks (
     id SERIAL PRIMARY KEY,
     title VARCHAR(100) NOT NULL,
     description TEXT NOT NULL,
-    user_id INTEGER NOT NULL,
-    project_id INTEGER NOT NULL,
-    sprint_id INTEGER NOT NULL,
-    status_id INTEGER NOT NULL,
+    user_id BIGINT /*! UNSIGNED */ NOT NULL,
+    project_id BIGINT /*! UNSIGNED */ NOT NULL,
+    sprint_id BIGINT /*! UNSIGNED */ NOT NULL,
+    status_id BIGINT /*! UNSIGNED */ NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_task_user FOREIGN KEY (user_id) REFERENCES users(id)
@@ -88,8 +89,8 @@ CREATE TABLE IF NOT EXISTS tasks (
 CREATE TABLE IF NOT EXISTS comments (
     id SERIAL PRIMARY KEY,
     content TEXT NOT NULL,
-    user_id INTEGER NOT NULL,
-    task_id INTEGER NOT NULL,
+    user_id BIGINT /*! UNSIGNED */ NOT NULL,
+    task_id BIGINT /*! UNSIGNED */ NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_comment_user FOREIGN KEY (user_id) REFERENCES users(id)
@@ -104,9 +105,9 @@ CREATE TABLE IF NOT EXISTS comments (
 CREATE TABLE IF NOT EXISTS teams (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    project_id INTEGER NOT NULL,
-    user_id INTEGER NOT NULL,
-    role_id INTEGER NOT NULL,
+    project_id BIGINT /*! UNSIGNED */ NOT NULL,
+    user_id BIGINT /*! UNSIGNED */ NOT NULL,
+    role_id BIGINT /*! UNSIGNED */ NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_project FOREIGN KEY (project_id) REFERENCES projects(id)
@@ -124,7 +125,7 @@ CREATE TABLE IF NOT EXISTS teams (
 CREATE TABLE IF NOT EXISTS services (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    company_id INTEGER NOT NULL,
+    company_id BIGINT /*! UNSIGNED */ NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_company FOREIGN KEY (company_id) REFERENCES companies(id)
@@ -137,8 +138,8 @@ CREATE TABLE IF NOT EXISTS documents (
     id SERIAL PRIMARY KEY,
     title VARCHAR(100) NOT NULL,
     content TEXT NOT NULL,
-    project_id INTEGER NOT NULL,
-    task_id INTEGER NOT NULL,
+    project_id BIGINT /*! UNSIGNED */ NOT NULL,
+    task_id BIGINT /*! UNSIGNED */ NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_document_project FOREIGN KEY (project_id) REFERENCES projects(id)
