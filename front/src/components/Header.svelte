@@ -1,4 +1,5 @@
 <script>
+  import { resolve } from '$app/paths';
   const user = {
     name: 'shintaro.katsuta'
   };
@@ -6,7 +7,7 @@
 
 <div class="navbar bg-base-100 shadow">
   <div class="navbar-start items-center gap-5">
-    <a href="/" class="btn btn-ghost normal-case">
+    <a href={resolve('/')} class="btn btn-ghost normal-case">
       <img src="/FlowGrid.svg" alt="" width="32" />
       <p class="text-black text-xl">FlowGrid</p>
     </a>

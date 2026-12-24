@@ -1,9 +1,14 @@
 <script lang="ts">
-  import '@/app.css';
+  import { resolve } from '$app/paths';
+  import '#src/app.css';
 
-  let activeTab = 'login';
+  type FormResult = {
+    validated?: boolean;
+    errors?: { general?: string; email?: string[]; password?: string[] };
+  };
 
-  export let form;
+  let { form }: { form?: FormResult | null } = $props();
+  let activeTab = $state('login');
 
   function switchTab(tab: string) {
     activeTab = tab;
@@ -13,7 +18,7 @@
 <div class="flex justify-center py-12">
   <div class="w-full max-w-md">
     <div class="flex justify-center mb-8">
-      <a href="/" class="btn btn-ghost normal-case">
+      <a href={resolve('/')} class="btn btn-ghost normal-case">
         <img src="/FlowGrid.svg" alt="" width="32" />
         <p class="text-black text-xl">FlowGrid</p>
       </a>
@@ -24,19 +29,23 @@
       <div class="tabs tabs-boxed mb-4 mx-6">
         <button
           class="tab {activeTab === 'login' ? 'tab-active' : ''}"
-          on:click={() => switchTab('login')}
+          onclick={() => switchTab('login')}
         >
           ログイン
         </button>
         <button
           class="tab {activeTab === 'signup' ? 'tab-active' : ''}"
-          on:click={() => switchTab('signup')}
+          onclick={() => switchTab('signup')}
         >
           新規登録
         </button>
       </div>
 
       <div class="card-body">
+        <p class="text-sm">入力形式を確認するデモです。実際のパスワードは入力しないでください。</p>
+        {#if form?.validated}
+          <p role="status">入力形式を確認しました。ログインや登録は行っていません。</p>
+        {/if}
         {#if activeTab === 'login'}
           <!-- ログインフォーム -->
           <form method="POST" action="?/login" class="flex flex-col gap-6">
@@ -102,10 +111,10 @@
       <span class="text-center">
         {#if activeTab === 'login'}
           アカウントをお持ちでない方は
-          <button class="link link-hover" on:click={() => switchTab('signup')}>新規登録</button>
+          <button class="link link-hover" onclick={() => switchTab('signup')}>新規登録</button>
         {:else}
           アカウントをお持ちの方は
-          <button class="link link-hover" on:click={() => switchTab('login')}>ログイン</button>
+          <button class="link link-hover" onclick={() => switchTab('login')}>ログイン</button>
         {/if}
       </span>
     </div>

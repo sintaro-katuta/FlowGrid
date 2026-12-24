@@ -1,7 +1,11 @@
+<script>
+  import { resolve } from '$app/paths';
+</script>
+
 <div class="w-1/6 h-screen border border-gray-200 shadow">
   <ul class="list">
     <li>
-      <a href="/dashboard" class="list-row flex gap-5 hover:bg-gray-200">
+      <a href={resolve('/dashboard')} class="list-row flex gap-5 hover:bg-gray-200">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
@@ -20,7 +24,7 @@
       </a>
     </li>
     <li>
-      <a href="/tasks" class="list-row flex gap-5 hover:bg-gray-200">
+      <a href="/tasks" rel="external" class="list-row flex gap-5 hover:bg-gray-200">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
@@ -39,7 +43,7 @@
       </a>
     </li>
     <li>
-      <a href="/docs" class="list-row flex gap-5 hover:bg-gray-200">
+      <a href="/docs" rel="external" class="list-row flex gap-5 hover:bg-gray-200">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
@@ -58,7 +62,7 @@
       </a>
     </li>
     <li>
-      <a href="/setting" class="list-row flex gap-5 hover:bg-gray-200">
+      <a href="/setting" rel="external" class="list-row flex gap-5 hover:bg-gray-200">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"

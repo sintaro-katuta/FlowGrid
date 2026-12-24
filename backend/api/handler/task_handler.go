@@ -65,7 +65,7 @@ func (h *TaskHandler) GetAllTasksGroupedByStatus(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch tasks"})
 		return
 	}
-	defer rows.Close()
+	defer closeRows(rows)
 
 	// ステータスごとにタスクをグループ化
 	tasksByStatus := make(map[string][]TaskResponse)
@@ -95,6 +95,10 @@ func (h *TaskHandler) GetAllTasksGroupedByStatus(c *gin.Context) {
 
 		// ステータス名でグループ化
 		tasksByStatus[task.StatusName] = append(tasksByStatus[task.StatusName], task)
+	}
+	if err := rows.Err(); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch tasks"})
+		return
 	}
 
 	// レスポンス形式に変換
@@ -155,7 +159,7 @@ func (h *TaskHandler) GetTasksByStatus(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch tasks"})
 		return
 	}
-	defer rows.Close()
+	defer closeRows(rows)
 
 	var tasks []TaskResponse
 
@@ -182,6 +186,10 @@ func (h *TaskHandler) GetTasksByStatus(c *gin.Context) {
 		task.CreatedAt = createdAt
 		task.UpdatedAt = updatedAt
 		tasks = append(tasks, task)
+	}
+	if err := rows.Err(); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch tasks"})
+		return
 	}
 
 	c.JSON(http.StatusOK, gin.H{"tasks": tasks})

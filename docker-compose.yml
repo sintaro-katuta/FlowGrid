@@ -1,23 +1,33 @@
 services:
   frontend:
-   build: front
-   container_name: frontend
-   working_dir: /app
-   volumes:
-     - ./front:/app
-   ports:
-      - "3000:3000"
-   tty: true
+    build:
+      context: ./front
+      dockerfile: dockerfile
+    container_name: frontend
+    working_dir: /app
+    volumes:
+      - ./front:/app
+      - /app/node_modules
+    ports:
+      - "127.0.0.1:3000:3000"
+    command: ["pnpm", "dev", "--host", "0.0.0.0"]
+    tty: true
   backend:
     build:
       context: ./backend
       dockerfile: build/dockerfile.dev  # 開発用Dockerfile
     container_name: backend
     working_dir: /app
+    environment:
+      DB_HOST: mysql
+      DB_USER: user
+      DB_NAME: flowgrid
+      DB_PASS: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set a random JWT_SECRET in .env}
     volumes:
       - ./backend:/app
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     depends_on:
       mysql:
         condition: service_healthy
@@ -25,26 +35,28 @@ services:
 
   # MySQLデータベース
   mysql:
-    image: mysql:8.0
+    image: mysql:8.4.13.1
     container_name: mysql
     environment:
       MYSQL_DATABASE: flowgrid
       MYSQL_USER: user
-      MYSQL_PASSWORD: password
-      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     volumes:
-      - mysql_data:/var/lib/mysql
-      - ./backend/migrations:/docker-entrypoint-initdb.d
+      # Keep the old MySQL 8.0 volume untouched. See README before migrating data.
+      - mysql_data_84:/var/lib/mysql
+      - ./backend/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uuser", "-ppassword"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
       interval: 30s
       timeout: 10s
       retries: 3
 
 volumes:
-  mysql_data:
+  mysql_data_84:
   go_cache:
 
 networks:
