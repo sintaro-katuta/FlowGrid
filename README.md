@@ -12,7 +12,7 @@ FlowGridは、シンプルで直感的なタスク管理アプリケーション
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3.5-blue)
 
 ### バックエンド
-![Go](https://img.shields.io/badge/Go-1.27-blue)
+![Go](https://img.shields.io/badge/Go-1.27.5-blue)
 ![MySQL](https://img.shields.io/badge/MySQL-8.4-blue)
 
 ### インフラストラクチャ
@@ -23,7 +23,7 @@ FlowGridは、シンプルで直感的なタスク管理アプリケーション
 ### 前提条件
 
 - Node.js 24 と pnpm 10.34.10
-- Go 1.27
+- Go 1.27.5 以上
 - Docker & Docker Compose
 - Git
 
@@ -53,7 +53,7 @@ fi
 
 旧データが必要な場合は、起動前に旧環境のバックアップを作成し、[公式の移行手順](https://dev.mysql.com/doc/refman/8.4/en/upgrade-paths.html) に沿って隔離環境で復元と件数・権限の確認を済ませてください。テストデータと旧データを混在させないでください。旧ボリュームを新しいサーバーに直接マウントしたり、`docker compose down -v` で削除したりしないでください。初期化済みの 8.4 環境では `.env` だけを更新してもデータベースのパスワードは変わりません。
 
-3. **バックエンドのセットアップ**（ローカル実行時はGo 1.27系）
+3. **バックエンドのセットアップ**（ローカル実行時はGo 1.27.5 以上）
 ```bash
 cd backend
 go mod download
